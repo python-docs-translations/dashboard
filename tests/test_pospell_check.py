@@ -29,7 +29,6 @@ class TestPospellCheck(unittest.TestCase):
             'docs_version': '3.15',
             'created_at': '2026-11-21T00:00:00+00:00',
             'translations_revision': 'checked-commit',
-            'run_url': f'https://github.com/{self.repo}/actions/runs/123',
             'catalogs': {
                 'tutorial/guide.po': {
                     'findings': [
@@ -76,7 +75,7 @@ class TestPospellCheck(unittest.TestCase):
         return archive.getvalue()
 
     def store(self):
-        return pospell_check.store_and_count_failures(self.repo, '3.15', 'pl')
+        return pospell_check.store_and_count_failures(self.repo, 'pl')
 
     def test_failed_run_with_complete_report_counts_entries_and_writes_log(self):
         self.assertEqual(self.store(), 1)
@@ -89,7 +88,6 @@ class TestPospellCheck(unittest.TestCase):
             'msgid_plural: "Sources"',
             self.report['created_at'],
             self.report['translations_revision'],
-            self.report['run_url'],
         ):
             self.assertIn(text, log)
         self.assertIn('name=spellcheck-pl', self.api.call_args_list[0].args[0])
@@ -108,11 +106,10 @@ class TestPospellCheck(unittest.TestCase):
         self.assertFalse(self.output.exists())
         self.assertIsNone(json.loads(self.published.read_text()))
 
-    def test_expired_wrong_branch_and_fork_artifacts_are_skipped(self):
-        candidates = [copy.deepcopy(self.artifact) for _ in range(3)]
+    def test_expired_and_fork_artifacts_are_skipped(self):
+        candidates = [copy.deepcopy(self.artifact) for _ in range(2)]
         candidates[0]['expired'] = True
-        candidates[1]['workflow_run']['head_branch'] = '3.14'
-        candidates[2]['workflow_run']['head_repository_id'] = 99
+        candidates[1]['workflow_run']['head_repository_id'] = 99
         self.api.side_effect = None
         self.api.return_value = json.dumps({'artifacts': candidates}).encode()
         self.assertIsNone(self.store())
@@ -139,9 +136,6 @@ class TestPospellCheck(unittest.TestCase):
         for field, value in (
             ('schema_version', 2),
             ('status', 'error'),
-            ('repository', 'fork/python-docs-pl'),
-            ('language', 'fr'),
-            ('docs_version', '3.14'),
             ('catalogs', []),
             ('catalogs', {'bugs.po': {'findings': None}}),
             ('catalogs', {'bugs.po': {'findings': [{}]}}),
@@ -198,6 +192,36 @@ class TestPospellCheck(unittest.TestCase):
         self.assertIsNone(self.store())
         self.assertFalse(self.output.exists())
         self.assertIsNone(json.loads(self.published.read_text()))
+
+    def test_counts_and_logs_are_as_reported_despite_branch_and_metadata_differences(
+        self,
+    ):
+        self.artifact['workflow_run']['head_branch'] = '3.14'
+        self.report.update(
+            repository='other/repository', language='fr', docs_version='3.14'
+        )
+        self.report['catalogs']['removed.po'] = copy.deepcopy(
+            self.report['catalogs']['tutorial/guide.po']
+        )
+        self.report['catalogs']['removed.po']['findings'][0]['msgid'] = 'Removed source'
+        self.assertEqual(self.store(), 2)
+        self.assertEqual(json.loads(self.published.read_text()), self.report)
+        log = self.output.read_text()
+        self.assertIn('Entries with spelling findings: 2', log)
+        self.assertIn('removed.po: Błont, literufka', log)
+        self.assertIn('msgid: "Removed source"', log)
+        self.assertIn('repository: other/repository', log)
+        # The same findings remain usable when optional context is absent.
+        for field in (
+            'repository',
+            'language',
+            'docs_version',
+            'created_at',
+            'translations_revision',
+        ):
+            del self.report[field]
+        self.assertEqual(self.store(), 2)
+        self.assertEqual(json.loads(self.published.read_text()), self.report)
 
 
 class TestGitHubAPI(unittest.TestCase):

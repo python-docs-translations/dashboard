@@ -34,18 +34,12 @@ def get_projects_build_details(
 
 
 def get_build_details(
-    language: Language,
-    repo: str | None,
-    completion: float,
-    branch: str,
-    clones_dir: str,
+    language: Language, repo: str | None, completion: float, clones_dir: str
 ) -> tuple[int, int, datetime | None, int | None]:
     if not repo or not (repo_path := Path(clones_dir, 'translations', repo)).exists():
         return 0, 0, None, None
     latest_commit = Repo(repo_path).head.commit.committed_datetime
-    spelling_failures = pospell_check.store_and_count_failures(
-        repo, branch, language.code
-    )
+    spelling_failures = pospell_check.store_and_count_failures(repo, language.code)
     if not completion:
         return 0, 0, latest_commit, spelling_failures
     return (
@@ -58,8 +52,8 @@ def get_build_details(
 
 def get_language_repo_and_completion(
     project: LanguageProjectData,
-) -> tuple[Language, str | None, float, str]:
-    return project.language, project.repository, project.completion, project.branch
+) -> tuple[Language, str | None, float]:
+    return project.language, project.repository, project.completion
 
 
 if __name__ == '__main__':

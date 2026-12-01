@@ -29,7 +29,7 @@ def github_api(endpoint: str) -> bytes:
     return response.data
 
 
-def download_report(repo: str, branch: str, language_code: str) -> dict | None:
+def download_report(repo: str, language_code: str) -> dict | None:
     """Find the newest complete report, including runs with spelling failures."""
     page = 1
     while True:
@@ -41,11 +41,7 @@ def download_report(repo: str, branch: str, language_code: str) -> dict | None:
         ]
         for artifact in artifacts:
             run = artifact['workflow_run']
-            if (
-                artifact['expired']
-                or run['head_branch'] != branch
-                or run['head_repository_id'] != run['repository_id']
-            ):
+            if artifact['expired'] or run['head_repository_id'] != run['repository_id']:
                 continue
             details = json.loads(github_api(f'repos/{repo}/actions/runs/{run["id"]}'))
             if (
@@ -64,9 +60,6 @@ def download_report(repo: str, branch: str, language_code: str) -> dict | None:
                     isinstance(report, dict)
                     and report.get('schema_version') == 1
                     and report.get('status') == 'complete'
-                    and report.get('repository') == repo
-                    and report.get('language') == language_code
-                    and report.get('docs_version') == branch
                 ):
                     # Validate findings before accepting a candidate as usable.
                     format_failures(report)
@@ -109,14 +102,14 @@ def format_failures(report: dict) -> list[str]:
     return failures
 
 
-def store_and_count_failures(repo: str, branch: str, language_code: str) -> int | None:
+def store_and_count_failures(repo: str, language_code: str) -> int | None:
     filepath = Path(f'build/warnings-pospell-{language_code}.txt')
     report_path = filepath.with_name(f'spellcheck-{language_code}.json')
     # Deploys retain existing files, so explicitly replace unavailable reports.
     report_path.write_text('null\n', encoding='utf-8')
     filepath.unlink(missing_ok=True)
     try:
-        report = download_report(repo, branch, language_code)
+        report = download_report(repo, language_code)
     except (HTTPError, ValueError, KeyError, TypeError) as error:
         logger.warning('Cannot fetch pospell report for %s: %s', repo, error)
         return None
@@ -133,8 +126,8 @@ def store_and_count_failures(repo: str, branch: str, language_code: str) -> int 
             'docs_version',
             'created_at',
             'translations_revision',
-            'run_url',
         )
+        if field in report
     )
     filepath.write_text(
         f'{header}\nEntries with spelling findings: {len(failures)}\n\n'

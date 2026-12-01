@@ -9,17 +9,21 @@ There are two entrypoints:
 
 Build details downloads pospell results from each translation repository's
 `spellcheck-<language-code>` Actions artifact, containing `spellcheck.json` in the
-schema version 1 described in `python-docs-pl/SPELLCHECK_REPORT.md`.
+schema version 1 described in the [pospell documentation](https://git.afpy.org/maciek/pospell/src/branch/feat/json-reports/README.md).
 Set `GH_TOKEN` (or `GITHUB_TOKEN`) to a token able to read those Actions artifacts
 when running locally. The update workflow uses `SPELLCHECK_REPORTS_TOKEN` when
 configured, falling back to its GitHub token. A separate token needs Actions read
 access to the translation repositories whose artifacts it downloads.
 Only complete reports from completed push, schedule, or manual runs in the same
-repository and translation branch are used, including runs that failed because
+repository are used, including runs that failed because
 they found spelling issues. The count is the number of PO entries with findings,
 and links to `warnings-pospell-<language-code>.txt`, with suspect words, entry
 identities, and report provenance. Missing, expired, invalid, or inaccessible
 reports are shown as unavailable. Reports can predate the current checkout.
+The dashboard shows all findings as reported, including findings from another
+branch or version. It does not compare report metadata or PO entries against the
+current checkout. The repository and language artifact name select the source;
+metadata inside the report is informational.
 
 The same report is published unchanged at
 `https://translations.python.org/spellcheck-<language-code>.json` for consumers such

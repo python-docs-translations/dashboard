@@ -13,7 +13,7 @@ with support.import_scripts():
 
 
 class TestBuildDetails(unittest.TestCase):
-    def test_pospell_uses_translation_branch_even_with_zero_completion(self):
+    def test_pospell_uses_repository_even_with_zero_completion(self):
         with (
             tempfile.TemporaryDirectory() as directory,
             patch('generate_build_details.Repo') as repo,
@@ -36,20 +36,19 @@ class TestBuildDetails(unittest.TestCase):
                         Language('pl', 'Polish'),
                         'python/python-docs-pl',
                         completion,
-                        '3.15',
                         directory,
                     )
                     self.assertEqual(
                         result, (2, 3, updated, 4) if completion else (0, 0, updated, 4)
                     )
-                    pospell.assert_called_with('python/python-docs-pl', '3.15', 'pl')
+                    pospell.assert_called_with('python/python-docs-pl', 'pl')
 
     def test_missing_repository_has_no_pospell_result(self):
         with patch(
             'generate_build_details.pospell_check.store_and_count_failures'
         ) as fetch:
             self.assertEqual(
-                get_build_details(Language('pl', 'Polish'), None, 0, '', ''),
+                get_build_details(Language('pl', 'Polish'), None, 0, ''),
                 (0, 0, None, None),
             )
             fetch.assert_not_called()
