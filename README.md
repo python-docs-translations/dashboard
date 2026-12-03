@@ -10,10 +10,9 @@ There are two entrypoints:
 Build details downloads pospell results from each translation repository's
 `spellcheck-<language-code>` Actions artifact, containing `spellcheck.json` in the
 schema version 1 described in the [pospell documentation](https://git.afpy.org/maciek/pospell/src/branch/feat/json-reports/README.md).
-Set `GH_TOKEN` (or `GITHUB_TOKEN`) to a token able to read those Actions artifacts
-when running locally. The update workflow uses `SPELLCHECK_REPORTS_TOKEN` when
-configured, falling back to its GitHub token. A separate token needs Actions read
-access to the translation repositories whose artifacts it downloads.
+Set `GH_TOKEN` (or `GITHUB_TOKEN`) when running locally. The update workflow uses
+its automatic `GITHUB_TOKEN` to download artifacts from public translation
+repositories.
 Only complete reports from completed push, schedule, or manual runs in the same
 repository are used, including runs that failed because
 they found spelling issues. The count is the number of PO entries with findings,
