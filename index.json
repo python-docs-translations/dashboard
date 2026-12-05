@@ -54,7 +54,7 @@
     "core_completion": 99.57113669006534,
     "completion": 53.45413495721308,
     "core_change": 0.2589363380737666,
-    "change": 26.391603136595766,
+    "change": 26.15715883295871,
     "built": true,
     "translated_name": "Deutsch",
     "contribution_link": "https://github.com/python/python-docs-de"
@@ -294,7 +294,7 @@
     "core_completion": 99.57113669006534,
     "completion": 96.65397176885948,
     "core_change": 0.40054214795785015,
-    "change": 4.366344514181151,
+    "change": 4.349892282346971,
     "built": true,
     "translated_name": "\u7b80\u4f53\u4e2d\u6587",
     "contribution_link": "https://explore.transifex.com/python-doc/python-newest/"
@@ -353,8 +353,8 @@
     "branch": "3.15",
     "core_completion": 99.57113669006534,
     "completion": 2.761140273062583,
-    "core_change": 24.03859769789412,
-    "change": 0.6858246236551966,
+    "core_change": 22.885521817409426,
+    "change": 0.6541429610015408,
     "built": false,
     "translated_name": "\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41",
     "contribution_link": "https://github.com/divya0795/python-docs-te"
