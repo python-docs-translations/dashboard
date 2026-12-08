@@ -1,7 +1,5 @@
-import io
 import json
 import unittest
-import zipfile
 from unittest.mock import patch
 
 import support
@@ -13,9 +11,6 @@ with support.import_scripts():
 class TestPospellCheck(unittest.TestCase):
     def test_counts_standard_output_and_returns_job_url(self):
         log = 'tutorial/guide.po:12:Błont\ntutorial/guide.po:14:literufka\n'
-        archive = io.BytesIO()
-        with zipfile.ZipFile(archive, 'w') as zipped:
-            zipped.writestr('1_Check spelling.txt', log)
         responses = [
             json.dumps(
                 {
@@ -43,7 +38,7 @@ class TestPospellCheck(unittest.TestCase):
                     ]
                 }
             ).encode(),
-            archive.getvalue(),
+            log.encode(),
         ]
         with patch('pospell_check.github_api', side_effect=responses) as api:
             self.assertEqual(
@@ -53,9 +48,7 @@ class TestPospellCheck(unittest.TestCase):
         self.assertIn('branch=3.15', api.call_args_list[0].args[0])
 
     def test_clean_log_returns_zero(self):
-        archive = io.BytesIO()
-        with zipfile.ZipFile(archive, 'w') as zipped:
-            zipped.writestr('1_Check spelling.txt', 'pospell --language el_GR')
+        log = 'pospell --language el_GR'
         with patch(
             'pospell_check.github_api',
             side_effect=(
@@ -84,7 +77,7 @@ class TestPospellCheck(unittest.TestCase):
                         ]
                     }
                 ).encode(),
-                archive.getvalue(),
+                log.encode(),
             ),
         ):
             self.assertEqual(
