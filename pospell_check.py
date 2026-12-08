@@ -1,11 +1,9 @@
 """Read spelling findings from GitHub Actions job logs."""
 
-import io
 import json
 import logging
 import os
 import re
-import zipfile
 from urllib.parse import urlencode
 
 from urllib3 import request
@@ -30,18 +28,6 @@ def github_api(endpoint: str) -> bytes:
     return response.data
 
 
-def read_job_log(content: bytes) -> str:
-    """Handle both zipped run logs and plain-text job logs."""
-    try:
-        with zipfile.ZipFile(io.BytesIO(content)) as zipped:
-            return '\n'.join(
-                zipped.read(name).decode('utf-8-sig', errors='replace')
-                for name in zipped.namelist()
-            )
-    except zipfile.BadZipFile:
-        return content.decode('utf-8-sig', errors='replace')
-
-
 def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
     """Return the finding count and Actions job URL for the latest run."""
     query = urlencode({'branch': branch, 'per_page': 20})
@@ -61,9 +47,9 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
                 continue
             try:
                 content = github_api(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
-                log = read_job_log(content)
             except HTTPError:
                 continue
+            log = content.decode('utf-8-sig', errors='replace')
             findings = FINDING.findall(log)
             if findings or 'pospell' in log.lower():
                 return len(findings), job['html_url']
