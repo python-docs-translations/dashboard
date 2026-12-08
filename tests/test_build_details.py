@@ -24,7 +24,7 @@ class TestBuildDetails(unittest.TestCase):
             ),
             patch(
                 'generate_build_details.pospell_check.store_and_count_failures',
-                return_value=4,
+                return_value=(4, 'https://github.com/job/1'),
             ) as pospell,
         ):
             Path(directory, 'translations', 'python/python-docs-pl').mkdir(parents=True)
@@ -35,20 +35,24 @@ class TestBuildDetails(unittest.TestCase):
                     result = get_build_details(
                         Language('pl', 'Polish'),
                         'python/python-docs-pl',
+                        '3.15',
                         completion,
                         directory,
                     )
                     self.assertEqual(
-                        result, (2, 3, updated, 4) if completion else (0, 0, updated, 4)
+                        result,
+                        (2, 3, updated, (4, 'https://github.com/job/1'))
+                        if completion
+                        else (0, 0, updated, (4, 'https://github.com/job/1')),
                     )
-                    pospell.assert_called_with('python/python-docs-pl', 'pl')
+                    pospell.assert_called_with('python/python-docs-pl', '3.15')
 
     def test_missing_repository_has_no_pospell_result(self):
         with patch(
             'generate_build_details.pospell_check.store_and_count_failures'
         ) as fetch:
             self.assertEqual(
-                get_build_details(Language('pl', 'Polish'), None, 0, ''),
+                get_build_details(Language('pl', 'Polish'), None, '3.15', 0, ''),
                 (0, 0, None, None),
             )
             fetch.assert_not_called()
@@ -66,7 +70,14 @@ class TestBuildDetails(unittest.TestCase):
                                 'branch': '3.15',
                                 'completion': 50,
                             },
-                            (1, 2, datetime.now(UTC), count),
+                            (
+                                1,
+                                2,
+                                datetime.now(UTC),
+                                (count, 'https://github.com/job/1')
+                                if count is not None
+                                else None,
+                            ),
                         )
                     ],
                     generation_time=datetime.now(UTC),
@@ -75,10 +86,10 @@ class TestBuildDetails(unittest.TestCase):
                 self.assertIn('<th>pospell check</th>', page)
                 if count is None:
                     self.assertIn('unavailable', page)
-                    self.assertNotIn('href="warnings-pospell-fr.txt"', page)
+                    self.assertNotIn('href="https://github.com/job/1"', page)
                 else:
                     self.assertIn(
-                        f'<a href="warnings-pospell-fr.txt">{count}</a>', page
+                        f'<a href="https://github.com/job/1">{count}</a>', page
                     )
                 self.assertIn('href="warnings-fr.txt">1</a>', page)
                 self.assertIn('href="warnings-lint-fr.txt">2</a>', page)

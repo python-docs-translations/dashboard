@@ -1,17 +1,18 @@
-"""Fetch spelling results published by translation repositories."""
+"""Read spelling findings from GitHub Actions job logs."""
 
 import io
 import json
 import logging
 import os
+import re
 import zipfile
-from pathlib import Path
 from urllib.parse import urlencode
 
 from urllib3 import request
 from urllib3.exceptions import HTTPError
 
 logger = logging.getLogger('pydocs-translation-dashboard')
+FINDING = re.compile(r'^.+\.po:\d+:\S+\s*$', re.MULTILINE)
 
 
 def github_api(endpoint: str) -> bytes:
@@ -29,109 +30,41 @@ def github_api(endpoint: str) -> bytes:
     return response.data
 
 
-def download_report(repo: str, language_code: str) -> dict | None:
-    """Find the newest complete report, including runs with spelling failures."""
-    page = 1
-    while True:
-        query = urlencode(
-            {'name': f'spellcheck-{language_code}', 'per_page': 100, 'page': page}
-        )
-        artifacts = json.loads(github_api(f'repos/{repo}/actions/artifacts?{query}'))[
-            'artifacts'
-        ]
-        for artifact in artifacts:
-            run = artifact['workflow_run']
-            if artifact['expired'] or run['head_repository_id'] != run['repository_id']:
-                continue
-            details = json.loads(github_api(f'repos/{repo}/actions/runs/{run["id"]}'))
-            if (
-                details['status'] != 'completed'
-                or details['event'] not in {'push', 'schedule', 'workflow_dispatch'}
-                or details['head_repository']['full_name'] != repo
-            ):
+def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
+    """Return the finding count and Actions job URL for the latest run."""
+    query = urlencode({'branch': branch, 'per_page': 20})
+    runs = json.loads(github_api(f'repos/{repo}/actions/runs?{query}'))['workflow_runs']
+    for run in runs:
+        if (
+            run['status'] != 'completed'
+            or run.get('event') not in {'push', 'schedule', 'workflow_dispatch'}
+            or (run.get('head_repository') or {}).get('full_name') != repo
+        ):
+            continue
+        jobs = json.loads(
+            github_api(f'repos/{repo}/actions/runs/{run["id"]}/jobs?per_page=100')
+        )['jobs']
+        for job in jobs:
+            if job['status'] != 'completed':
                 continue
             try:
-                archive = github_api(
-                    f'repos/{repo}/actions/artifacts/{artifact["id"]}/zip'
-                )
+                archive = github_api(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
                 with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
-                    report = json.loads(zipped.read('spellcheck.json'))
-                if (
-                    isinstance(report, dict)
-                    and report.get('schema_version') == 1
-                    and report.get('status') == 'complete'
-                ):
-                    # Validate findings before accepting a candidate as usable.
-                    format_failures(report)
-                    return report
-            except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
-                logger.warning(
-                    'Invalid pospell artifact %s in %s', artifact['id'], repo
-                )
-        if len(artifacts) < 100:
-            return None
-        page += 1
-
-
-def format_failures(report: dict) -> list[str]:
-    """Count affected entries, retaining their identities and suspect words."""
-    failures = []
-    if not isinstance(report['catalogs'], dict):
-        raise TypeError('Invalid pospell catalogs')
-    for resource, catalog in sorted(report['catalogs'].items()):
-        if not isinstance(catalog, dict) or not isinstance(
-            catalog.get('findings'), list
-        ):
-            raise TypeError('Invalid pospell findings')
-        for finding in catalog['findings']:
-            if (
-                not isinstance(finding, dict)
-                or not isinstance(finding.get('msgid'), str)
-                or not isinstance(finding.get('words'), list)
-                or not finding['words']
-                or not all(isinstance(word, str) for word in finding['words'])
-            ):
-                raise ValueError('Invalid pospell finding')
-            message = f'{resource}: {", ".join(finding["words"])}\n'
-            for field in ('msgctxt', 'msgid', 'msgid_plural'):
-                if finding.get(field) is not None:
-                    message += (
-                        f'  {field}: {json.dumps(finding[field], ensure_ascii=False)}\n'
+                    log = '\n'.join(
+                        zipped.read(name).decode('utf-8', errors='replace')
+                        for name in zipped.namelist()
                     )
-            failures.append(message)
-    return failures
+            except (HTTPError, zipfile.BadZipFile):
+                continue
+            findings = FINDING.findall(log)
+            if findings or 'pospell' in log.lower():
+                return len(findings), job['html_url']
+    return None
 
 
-def store_and_count_failures(repo: str, language_code: str) -> int | None:
-    filepath = Path(f'build/warnings-pospell-{language_code}.txt')
-    report_path = filepath.with_name(f'spellcheck-{language_code}.json')
-    # Deploys retain existing files, so explicitly replace unavailable reports.
-    report_path.write_text('null\n', encoding='utf-8')
-    filepath.unlink(missing_ok=True)
+def store_and_count_failures(repo: str, branch: str) -> tuple[int, str] | None:
     try:
-        report = download_report(repo, language_code)
+        return latest_spellcheck(repo, branch)
     except (HTTPError, ValueError, KeyError, TypeError) as error:
-        logger.warning('Cannot fetch pospell report for %s: %s', repo, error)
+        logger.warning('Cannot fetch pospell log for %s: %s', repo, error)
         return None
-    if report is None:
-        return None
-    report_path.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
-    )
-    failures = format_failures(report)
-    header = '\n'.join(
-        f'{field}: {report.get(field, "")}'
-        for field in (
-            'repository',
-            'docs_version',
-            'created_at',
-            'translations_revision',
-        )
-        if field in report
-    )
-    filepath.write_text(
-        f'{header}\nEntries with spelling findings: {len(failures)}\n\n'
-        + '\n'.join(failures),
-        encoding='utf-8',
-    )
-    return len(failures)

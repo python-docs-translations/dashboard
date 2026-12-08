@@ -24,7 +24,7 @@ generation_time = datetime.now(UTC)
 
 def get_projects_build_details(
     completion_progress: Sequence[LanguageProjectData],
-) -> Iterator[tuple[int, int, datetime | None, int | None]]:
+) -> Iterator[tuple[int, int, datetime | None, tuple[int, str] | None]]:
     with concurrent.futures.ProcessPoolExecutor() as executor:
         return executor.map(
             get_build_details,
@@ -34,12 +34,21 @@ def get_projects_build_details(
 
 
 def get_build_details(
-    language: Language, repo: str | None, completion: float, clones_dir: str
-) -> tuple[int, int, datetime | None, int | None]:
+    language: Language,
+    repo: str | None,
+    branch: str,
+    completion: float,
+    clones_dir: str,
+) -> tuple[int, int, datetime | None, tuple[int, str] | None]:
     if not repo or not (repo_path := Path(clones_dir, 'translations', repo)).exists():
         return 0, 0, None, None
     latest_commit = Repo(repo_path).head.commit.committed_datetime
-    spelling_failures = pospell_check.store_and_count_failures(repo, language.code)
+    spelling_failures = (
+        pospell_check.store_and_count_failures(repo, branch)
+        if repo
+        in {'python/python-docs-pl', 'python/python-docs-es', 'python/python-docs-el'}
+        else None
+    )
     if not completion:
         return 0, 0, latest_commit, spelling_failures
     return (
@@ -52,8 +61,8 @@ def get_build_details(
 
 def get_language_repo_and_completion(
     project: LanguageProjectData,
-) -> tuple[Language, str | None, float]:
-    return project.language, project.repository, project.completion
+) -> tuple[Language, str | None, str, float]:
+    return project.language, project.repository, project.branch, project.completion
 
 
 if __name__ == '__main__':
