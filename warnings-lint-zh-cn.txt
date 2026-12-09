@@ -1,0 +1,3 @@
+whatsnew/changelog.po:309: inline literal missing (escaped) space after literal: '``__classdict__``（' (missing-space-after-literal)
+whatsnew/changelog.po:309: found an unbalanced inline literal markup. (unbalanced-inline-literals-delimiters)
+whatsnew/changelog.po:309: found an unbalanced inline literal markup. (unbalanced-inline-literals-delimiters)
