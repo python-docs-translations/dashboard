@@ -43,8 +43,6 @@
             <td data-label="pospell">
               {% if metadata[3] is not none %}
                 <a href="{{ metadata[3][1] }}">{{ metadata[3][0] }}</a>
-              {% else %}
-                unavailable
               {% endif %}
             </td>
           </tr>
@@ -55,7 +53,7 @@
   <p>* number of Sphinx build process warnings</p>
   <p>
     Pospell counts spelling findings in the latest completed job on each dashboard-selected branch for Polish, Spanish, and Greek.
-    Select a count to open that job’s logs. Unavailable means no matching log could be found.
+    Select a count to open that job’s logs. An empty cell means no matching job was found.
   </p>
   <p>
     Last updated at {{ generation_time.strftime("%A, %-d %B %Y, %-H:%M:%S %Z") }} (in {{ duration // 60 }}:{{ "{:02}".format(duration % 60) }} minutes).

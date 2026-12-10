@@ -11,6 +11,11 @@ from urllib3.exceptions import HTTPError
 
 logger = logging.getLogger('pydocs-translation-dashboard')
 FINDING = re.compile(r'^.+\.po:\d+:\S+\s*$', re.MULTILINE)
+SPELLCHECK_WORKFLOWS = {
+    'python/python-docs-pl': ('update-and-build.yml', 'pospell'),
+    'python/python-docs-es': ('main.yml', 'test'),
+    'python/python-docs-el': ('precommit.yaml', 'pre-commit.ci'),
+}
 
 
 def github_api(endpoint: str) -> bytes:
@@ -30,8 +35,11 @@ def github_api(endpoint: str) -> bytes:
 
 def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
     """Return the finding count and Actions job URL for the latest run."""
+    workflow, job_name = SPELLCHECK_WORKFLOWS[repo]
     query = urlencode({'branch': branch, 'per_page': 20})
-    runs = json.loads(github_api(f'repos/{repo}/actions/runs?{query}'))['workflow_runs']
+    runs = json.loads(
+        github_api(f'repos/{repo}/actions/workflows/{workflow}/runs?{query}')
+    )['workflow_runs']
     for run in runs:
         if (
             run['status'] != 'completed'
@@ -43,7 +51,10 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
             github_api(f'repos/{repo}/actions/runs/{run["id"]}/jobs?per_page=100')
         )['jobs']
         for job in jobs:
-            if job['status'] != 'completed':
+            if (
+                job['status'] != 'completed'
+                or job_name not in job.get('name', '').lower()
+            ):
                 continue
             try:
                 content = github_api(f'repos/{repo}/actions/jobs/{job["id"]}/logs')

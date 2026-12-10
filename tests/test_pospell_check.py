@@ -29,6 +29,7 @@ class TestPospellCheck(unittest.TestCase):
                     'jobs': [
                         {
                             'id': 11,
+                            'name': 'spellcheck / pospell',
                             'status': 'completed',
                             'html_url': (
                                 'https://github.com/python/python-docs-pl/actions/'
@@ -45,7 +46,10 @@ class TestPospellCheck(unittest.TestCase):
                 pospell_check.latest_spellcheck('python/python-docs-pl', '3.15'),
                 (2, 'https://github.com/python/python-docs-pl/actions/runs/42/job/11'),
             )
-        self.assertIn('branch=3.15', api.call_args_list[0].args[0])
+        self.assertIn(
+            'actions/workflows/update-and-build.yml/runs?branch=3.15',
+            api.call_args_list[0].args[0],
+        )
 
     def test_clean_log_returns_zero(self):
         log = 'pospell --language el_GR'
@@ -71,6 +75,7 @@ class TestPospellCheck(unittest.TestCase):
                         'jobs': [
                             {
                                 'id': 11,
+                                'name': 'Run pre-commit.ci',
                                 'status': 'completed',
                                 'html_url': 'https://github.com/job/11',
                             }

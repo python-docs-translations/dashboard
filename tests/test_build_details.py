@@ -85,7 +85,10 @@ class TestBuildDetails(unittest.TestCase):
                 )
                 self.assertIn('<th>pospell check</th>', page)
                 if count is None:
-                    self.assertIn('unavailable', page)
+                    pospell_cell = page.split('<td data-label="pospell">')[1].split(
+                        '</td>', 1
+                    )[0]
+                    self.assertFalse(pospell_cell.strip())
                     self.assertNotIn('href="https://github.com/job/1"', page)
                 else:
                     self.assertIn(
