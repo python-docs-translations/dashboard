@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
+import humanize
 import support
 from jinja2 import Environment, FileSystemLoader
 
@@ -59,6 +60,7 @@ class TestBuildDetails(unittest.TestCase):
 
     def test_template_links_available_reports_including_zero(self):
         env = Environment(loader=FileSystemLoader('templates'))
+        env.filters['naturaltime'] = humanize.naturaltime
         for count in (None, 0, 12):
             with self.subTest(count=count):
                 page = env.get_template('build-details.html.jinja').render(
