@@ -100,9 +100,7 @@ class TestPospellCheck(unittest.TestCase):
                             'id': 42,
                             'status': 'completed',
                             'event': 'push',
-                            'head_repository': {
-                                'full_name': 'python/python-docs-el'
-                            },
+                            'head_repository': {'full_name': 'python/python-docs-el'},
                         }
                     ]
                 }
@@ -137,9 +135,7 @@ class TestPospellCheck(unittest.TestCase):
                             'id': 42,
                             'status': 'completed',
                             'event': 'push',
-                            'head_repository': {
-                                'full_name': 'python/python-docs-el'
-                            },
+                            'head_repository': {'full_name': 'python/python-docs-el'},
                         }
                     ]
                 }
