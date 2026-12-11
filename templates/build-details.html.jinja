@@ -50,12 +50,21 @@
       {% endfor %}
     </tbody>
   </table>
-  <p>* number of Sphinx build process warnings</p>
-  <p>
-    Pospell counts spelling findings in the latest completed job on each dashboard-selected branch for Polish, Spanish, and Greek.
-    Select a count to open that job’s logs. An empty cell means no matching job was found.
-  </p>
-  <p>
-    Last updated at {{ generation_time.strftime("%A, %-d %B %Y, %-H:%M:%S %Z") }} (in {{ duration // 60 }}:{{ "{:02}".format(duration % 60) }} minutes).
-  </p>
+  <footer class="page-footer mt-4 pt-3 border-top">
+    <div class="footer-inner mx-auto">
+      <p>* number of Sphinx build process warnings</p>
+      <p>
+        Pospell counts spelling findings in the latest completed job on each dashboard-selected branch for Polish, Spanish, and Greek.
+        Select a count to open that job’s logs. An empty cell means no matching job was found.
+      </p>
+      <p>
+        To add spellcheck for another language, configure pospell in that repository’s CI so its standard output is available in the job log,
+        then add its repository, workflow file, and job name to the dashboard’s
+        <a href="https://github.com/python-docs-translations/dashboard/blob/main/pospell_check.py#L13-L17">SPELLCHECK_WORKFLOWS configuration</a>.
+      </p>
+      <p class="small text-body-secondary text-center mb-0">
+        Last updated at {{ generation_time.strftime("%A, %-d %B %Y, %-H:%M:%S %Z") }} (in {{ duration // 60 }}:{{ "{:02}".format(duration % 60) }} minutes).
+      </p>
+    </div>
+  </footer>
 {% endblock main %}
