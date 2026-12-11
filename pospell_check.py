@@ -59,6 +59,8 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
             try:
                 content = github_api(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
             except HTTPError:
+                if job.get('conclusion') == 'success':
+                    return 0, job['html_url']
                 continue
             log = content.decode('utf-8-sig', errors='replace')
             findings = FINDING.findall(log)

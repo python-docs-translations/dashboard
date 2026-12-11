@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 import support
+from urllib3.exceptions import HTTPError
 
 with support.import_scripts():
     import pospell_check
@@ -88,4 +89,77 @@ class TestPospellCheck(unittest.TestCase):
             self.assertEqual(
                 pospell_check.latest_spellcheck('python/python-docs-el', '3.14'),
                 (0, 'https://github.com/job/11'),
+            )
+
+    def test_expired_logs_for_successful_job_return_zero(self):
+        responses = (
+            json.dumps(
+                {
+                    'workflow_runs': [
+                        {
+                            'id': 42,
+                            'status': 'completed',
+                            'event': 'push',
+                            'head_repository': {
+                                'full_name': 'python/python-docs-el'
+                            },
+                        }
+                    ]
+                }
+            ).encode(),
+            json.dumps(
+                {
+                    'jobs': [
+                        {
+                            'id': 11,
+                            'name': 'Run pre-commit.ci',
+                            'status': 'completed',
+                            'conclusion': 'success',
+                            'html_url': 'https://github.com/job/11',
+                        }
+                    ]
+                }
+            ).encode(),
+            HTTPError('job logs have expired'),
+        )
+        with patch('pospell_check.github_api', side_effect=responses):
+            self.assertEqual(
+                pospell_check.latest_spellcheck('python/python-docs-el', '3.14'),
+                (0, 'https://github.com/job/11'),
+            )
+
+    def test_expired_logs_for_failed_job_do_not_return_zero(self):
+        responses = (
+            json.dumps(
+                {
+                    'workflow_runs': [
+                        {
+                            'id': 42,
+                            'status': 'completed',
+                            'event': 'push',
+                            'head_repository': {
+                                'full_name': 'python/python-docs-el'
+                            },
+                        }
+                    ]
+                }
+            ).encode(),
+            json.dumps(
+                {
+                    'jobs': [
+                        {
+                            'id': 11,
+                            'name': 'Run pre-commit.ci',
+                            'status': 'completed',
+                            'conclusion': 'failure',
+                            'html_url': 'https://github.com/job/11',
+                        }
+                    ]
+                }
+            ).encode(),
+            HTTPError('job logs have expired'),
+        )
+        with patch('pospell_check.github_api', side_effect=responses):
+            self.assertIsNone(
+                pospell_check.latest_spellcheck('python/python-docs-el', '3.14')
             )
