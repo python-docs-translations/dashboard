@@ -1,4 +1,4 @@
-whatsnew/3.15.rst:206: WARNING: inconsistent cross-references in translated message. original: [':option:`-X lazy_imports <-X>`', ':envvar:`PYTHON_LAZY_IMPORTS`', ':keyword:`lazy`', ':attr:`module.__lazy_modules__`', ':ref:`lazy import restrictions\n<lazy-imports>`', ':func:`sys.set_lazy_imports`', ':func:`sys.get_lazy_imports`'], translated: [':option:`-X lazy_imports <-X>`', ':envvar:`PYTHON_LAZY_IMPORTS`', ':func:`sys.set_lazy_imports`', ':func:`sys.get_lazy_imports`'] [i18n.inconsistent_references]
+whatsnew/3.15.rst:206: WARNING: inconsistent cross-references in translated message. original: [':option:`-X lazy_imports <-X>`', ':envvar:`PYTHON_LAZY_IMPORTS`', ':keyword:`lazy`', ':attr:`module.__lazy_modules__`', ':ref:`lazy import restrictions\n<lazy-imports>`', ':func:`sys.set_lazy_imports`', ':func:`sys.get_lazy_imports`'], translated: [':option:`-X lazy_imports <-X>`', ':envvar:`PYTHON_LAZY_IMPORTS`', ':ref:`restrições de importações preguiçosas <lazy-imports>`', ':func:`sys.set_lazy_imports`', ':func:`sys.get_lazy_imports`'] [i18n.inconsistent_references]
 
 
 Versions
@@ -96,7 +96,7 @@ Traceback
 
 
 The full traceback has been saved in:
-/tmp/sphinx-err-75xa1y07.log
+/tmp/sphinx-err-e7lh71um.log
 
 To report this error to the developers, please open an issue at <https://github.com/sphinx-doc/sphinx/issues/>. Thanks!
 Please also report this if it was a user error, so that a better error message can be provided next time.
