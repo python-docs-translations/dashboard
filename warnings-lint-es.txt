@@ -3,7 +3,7 @@ reference/import.po:251: Extra backtick in role: ':data:`sys.path``' (role-with-
 reference/import.po:1545: Extra backtick in role: ':meth:`importlib.abc.PathEntryFinder.find_spec``' (role-with-extra-backtick)
 reference/lexical_analysis.po:735: Extra backtick in role: ':mod:`gettext``' (role-with-extra-backtick)
 whatsnew/2.5.po:1401: Extra backtick in role: ':keyword:`!with``' (role-with-extra-backtick)
-whatsnew/3.4.po:3295: Extra backtick in role: ':class:`~urllib.request.Request``' (role-with-extra-backtick)
+whatsnew/3.4.po:3300: Extra backtick in role: ':class:`~urllib.request.Request``' (role-with-extra-backtick)
 library/queue.po:449: Extra backtick in role: ':meth:`Queue.put_nowait``' (role-with-extra-backtick)
 library/http.server.po:462: Extra backtick in role: ':func:`time.time``' (role-with-extra-backtick)
 library/ctypes.po:956: Extra backtick in role: ':func:`GetLastError``' (role-with-extra-backtick)
