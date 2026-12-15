@@ -90,7 +90,7 @@ class TestBuildDetails(unittest.TestCase):
                     pospell_cell = page.split('<td data-label="pospell">')[1].split(
                         '</td>', 1
                     )[0]
-                    self.assertFalse(pospell_cell.strip())
+                    self.assertIn('&mdash;', pospell_cell)
                     self.assertNotIn('href="https://github.com/job/1"', page)
                 else:
                     self.assertIn(
@@ -98,3 +98,5 @@ class TestBuildDetails(unittest.TestCase):
                     )
                 self.assertIn('href="warnings-fr.txt">1</a>', page)
                 self.assertIn('href="warnings-lint-fr.txt">2</a>', page)
+                self.assertIn('warnings from the Sphinx build', page)
+                self.assertIn('findings from sphinx-lint', page)

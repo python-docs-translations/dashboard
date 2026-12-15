@@ -14,7 +14,7 @@
         <th>language</th>
         <th>branch</th>
         <th>last updated</th>
-        <th>build warnings*</th>
+        <th>build warnings</th>
         <th>lint failures</th>
         <th>pospell check</th>
       </tr>
@@ -43,6 +43,8 @@
             <td data-label="pospell">
               {% if metadata[3] is not none %}
                 <a href="{{ metadata[3][1] }}">{{ metadata[3][0] }}</a>
+              {% else %}
+                <span aria-label="No spellcheck result available">&mdash;</span>
               {% endif %}
             </td>
           </tr>
@@ -52,10 +54,12 @@
   </table>
   <footer class="page-footer mt-4 pt-3 border-top">
     <div class="footer-inner mx-auto">
-      <p>* number of Sphinx build process warnings</p>
+      <p>
+        The build warnings column counts warnings from the Sphinx build. The lint failures column counts findings from sphinx-lint.
+      </p>
       <p>
         Pospell counts spelling findings in the latest completed job on each dashboard-selected branch for Polish, Spanish, and Greek.
-        Select a count to open that job’s logs. An empty cell means no matching job was found.
+        Select a count to open that job’s logs. A dash means no spellcheck result is available.
       </p>
       <p>
         To add spellcheck for another language, configure pospell in that repository’s CI so its standard output is available in the job log,

@@ -53,7 +53,7 @@ class TestPospellCheck(unittest.TestCase):
         )
 
     def test_clean_log_returns_zero(self):
-        log = 'pospell --language el_GR'
+        log = 'All checks passed'
         with patch(
             'pospell_check.github_api',
             side_effect=(
@@ -78,6 +78,7 @@ class TestPospellCheck(unittest.TestCase):
                                 'id': 11,
                                 'name': 'Run pre-commit.ci',
                                 'status': 'completed',
+                                'conclusion': 'success',
                                 'html_url': 'https://github.com/job/11',
                             }
                         ]
@@ -88,6 +89,105 @@ class TestPospellCheck(unittest.TestCase):
         ):
             self.assertEqual(
                 pospell_check.latest_spellcheck('python/python-docs-el', '3.14'),
+                (0, 'https://github.com/job/11'),
+            )
+
+    def test_pospell_version_does_not_count_when_spellcheck_step_is_skipped(self):
+        responses = (
+            json.dumps(
+                {
+                    'workflow_runs': [
+                        {
+                            'id': 42,
+                            'status': 'completed',
+                            'event': 'push',
+                            'head_repository': {'full_name': 'python/python-docs-es'},
+                        }
+                    ]
+                }
+            ).encode(),
+            json.dumps(
+                {
+                    'jobs': [
+                        {
+                            'id': 11,
+                            'name': 'Test',
+                            'status': 'completed',
+                            'conclusion': 'failure',
+                            'html_url': 'https://github.com/job/11',
+                            'steps': [
+                                {
+                                    'name': 'Listar paquetes y versiones',
+                                    'status': 'completed',
+                                    'conclusion': 'success',
+                                },
+                                {
+                                    'name': 'TRANSLATORS',
+                                    'status': 'completed',
+                                    'conclusion': 'failure',
+                                },
+                                {
+                                    'name': 'Pospell',
+                                    'status': 'completed',
+                                    'conclusion': 'skipped',
+                                },
+                            ],
+                        }
+                    ]
+                }
+            ).encode(),
+            b'pospell 1.3.0\nTRANSLATORS check failed\n',
+        )
+        with patch('pospell_check.github_api', side_effect=responses) as api:
+            self.assertIsNone(
+                pospell_check.latest_spellcheck('python/python-docs-es', '3.14')
+            )
+        self.assertEqual(api.call_count, 2)
+
+    def test_successful_spellcheck_step_returns_zero_if_job_later_fails(self):
+        responses = (
+            json.dumps(
+                {
+                    'workflow_runs': [
+                        {
+                            'id': 42,
+                            'status': 'completed',
+                            'event': 'push',
+                            'head_repository': {'full_name': 'python/python-docs-es'},
+                        }
+                    ]
+                }
+            ).encode(),
+            json.dumps(
+                {
+                    'jobs': [
+                        {
+                            'id': 11,
+                            'name': 'Test',
+                            'status': 'completed',
+                            'conclusion': 'failure',
+                            'html_url': 'https://github.com/job/11',
+                            'steps': [
+                                {
+                                    'name': 'Pospell',
+                                    'status': 'completed',
+                                    'conclusion': 'success',
+                                },
+                                {
+                                    'name': 'Construir documentación',
+                                    'status': 'completed',
+                                    'conclusion': 'failure',
+                                },
+                            ],
+                        }
+                    ]
+                }
+            ).encode(),
+            b'pospell --version\n',
+        )
+        with patch('pospell_check.github_api', side_effect=responses):
+            self.assertEqual(
+                pospell_check.latest_spellcheck('python/python-docs-es', '3.14'),
                 (0, 'https://github.com/job/11'),
             )
 

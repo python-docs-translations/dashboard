@@ -12,9 +12,9 @@ from urllib3.exceptions import HTTPError
 logger = logging.getLogger('pydocs-translation-dashboard')
 FINDING = re.compile(r'^.+\.po:\d+:\S+\s*$', re.MULTILINE)
 SPELLCHECK_WORKFLOWS = {
-    'python/python-docs-pl': ('update-and-build.yml', 'pospell'),
-    'python/python-docs-es': ('main.yml', 'test'),
-    'python/python-docs-el': ('precommit.yaml', 'pre-commit.ci'),
+    'python/python-docs-pl': ('update-and-build.yml', 'pospell', None),
+    'python/python-docs-es': ('main.yml', 'test', 'Pospell'),
+    'python/python-docs-el': ('precommit.yaml', 'pre-commit.ci', None),
 }
 
 
@@ -35,7 +35,7 @@ def github_api(endpoint: str) -> bytes:
 
 def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
     """Return the finding count and Actions job URL for the latest run."""
-    workflow, job_name = SPELLCHECK_WORKFLOWS[repo]
+    workflow, job_name, step_name = SPELLCHECK_WORKFLOWS[repo]
     query = urlencode({'branch': branch, 'per_page': 20})
     runs = json.loads(
         github_api(f'repos/{repo}/actions/workflows/{workflow}/runs?{query}')
@@ -56,16 +56,35 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
                 or job_name not in job.get('name', '').lower()
             ):
                 continue
+            check_conclusion = job.get('conclusion')
+            if step_name:
+                check_step = next(
+                    (
+                        step
+                        for step in job.get('steps', [])
+                        if step.get('name', '').casefold() == step_name.casefold()
+                    ),
+                    None,
+                )
+                if (
+                    check_step is None
+                    or check_step.get('status') != 'completed'
+                    or check_step.get('conclusion') not in {'success', 'failure'}
+                ):
+                    continue
+                check_conclusion = check_step['conclusion']
             try:
                 content = github_api(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
             except HTTPError:
-                if job.get('conclusion') == 'success':
+                if check_conclusion == 'success':
                     return 0, job['html_url']
                 continue
             log = content.decode('utf-8-sig', errors='replace')
             findings = FINDING.findall(log)
-            if findings or 'pospell' in log.lower():
+            if findings:
                 return len(findings), job['html_url']
+            if check_conclusion == 'success':
+                return 0, job['html_url']
     return None
 
 
