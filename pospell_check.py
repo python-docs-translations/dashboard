@@ -88,7 +88,7 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
     return None
 
 
-def store_and_count_failures(repo: str, branch: str) -> tuple[int, str] | None:
+def fetch_spellcheck_result(repo: str, branch: str) -> tuple[int, str] | None:
     try:
         return latest_spellcheck(repo, branch)
     except (HTTPError, ValueError, KeyError, TypeError) as error:

@@ -44,7 +44,7 @@ def get_build_details(
         return 0, 0, None, None
     latest_commit = Repo(repo_path).head.commit.committed_datetime
     spelling_failures = (
-        pospell_check.store_and_count_failures(repo, branch)
+        pospell_check.fetch_spellcheck_result(repo, branch)
         if repo
         in {'python/python-docs-pl', 'python/python-docs-es', 'python/python-docs-el'}
         else None

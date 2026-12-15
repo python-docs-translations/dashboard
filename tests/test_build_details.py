@@ -24,7 +24,7 @@ class TestBuildDetails(unittest.TestCase):
                 return_value=3,
             ),
             patch(
-                'generate_build_details.pospell_check.store_and_count_failures',
+                'generate_build_details.pospell_check.fetch_spellcheck_result',
                 return_value=(4, 'https://github.com/job/1'),
             ) as pospell,
         ):
@@ -50,7 +50,7 @@ class TestBuildDetails(unittest.TestCase):
 
     def test_missing_repository_has_no_pospell_result(self):
         with patch(
-            'generate_build_details.pospell_check.store_and_count_failures'
+            'generate_build_details.pospell_check.fetch_spellcheck_result'
         ) as fetch:
             self.assertEqual(
                 get_build_details(Language('pl', 'Polish'), None, '3.15', 0, ''),
