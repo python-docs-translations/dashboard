@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+from dataclasses import dataclass
 from urllib.parse import urlencode
 
 from urllib3 import request
@@ -11,10 +12,23 @@ from urllib3.exceptions import HTTPError
 
 logger = logging.getLogger('pydocs-translation-dashboard')
 FINDING = re.compile(r'^.+\.po:\d+:\S+\s*$', re.MULTILINE)
+TEMP_FINDING = re.compile(r'/tmp/tmp[^:\s]+:\d+:\S+')
+
+
+@dataclass(frozen=True)
+class SpellcheckWorkflow:
+    workflow: str
+    job_name: str
+    step_name: str | None = None
+    finding_pattern: re.Pattern[str] = FINDING
+
+
 SPELLCHECK_WORKFLOWS = {
-    'python/python-docs-pl': ('update-and-build.yml', 'pospell', None),
-    'python/python-docs-es': ('main.yml', 'test', 'Pospell'),
-    'python/python-docs-el': ('precommit.yaml', 'pre-commit.ci', None),
+    'python/python-docs-pl': SpellcheckWorkflow('update-and-build.yml', 'pospell'),
+    'python/python-docs-es': SpellcheckWorkflow(
+        'main.yml', 'test', 'Pospell', TEMP_FINDING
+    ),
+    'python/python-docs-el': SpellcheckWorkflow('precommit.yaml', 'pre-commit.ci'),
 }
 
 
@@ -35,10 +49,12 @@ def github_api(endpoint: str) -> bytes:
 
 def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
     """Return the finding count and Actions job URL for the latest run."""
-    workflow, job_name, step_name = SPELLCHECK_WORKFLOWS[repo]
+    workflow_config = SPELLCHECK_WORKFLOWS[repo]
     query = urlencode({'branch': branch, 'per_page': 20})
     runs = json.loads(
-        github_api(f'repos/{repo}/actions/workflows/{workflow}/runs?{query}')
+        github_api(
+            f'repos/{repo}/actions/workflows/{workflow_config.workflow}/runs?{query}'
+        )
     )['workflow_runs']
     for run in runs:
         if (
@@ -53,16 +69,17 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
         for job in jobs:
             if (
                 job['status'] != 'completed'
-                or job_name not in job.get('name', '').lower()
+                or workflow_config.job_name not in job.get('name', '').lower()
             ):
                 continue
             check_conclusion = job.get('conclusion')
-            if step_name:
+            if workflow_config.step_name:
                 check_step = next(
                     (
                         step
                         for step in job.get('steps', [])
-                        if step.get('name', '').casefold() == step_name.casefold()
+                        if step.get('name', '').casefold()
+                        == workflow_config.step_name.casefold()
                     ),
                     None,
                 )
@@ -73,14 +90,20 @@ def latest_spellcheck(repo: str, branch: str) -> tuple[int, str] | None:
                 ):
                     continue
                 check_conclusion = check_step['conclusion']
+                logs_endpoint = (
+                    f'repos/{repo}/actions/jobs/{job["id"]}'
+                    f'/steps/{check_step["number"]}/logs'
+                )
+            else:
+                logs_endpoint = f'repos/{repo}/actions/jobs/{job["id"]}/logs'
             try:
-                content = github_api(f'repos/{repo}/actions/jobs/{job["id"]}/logs')
+                content = github_api(logs_endpoint)
             except HTTPError:
                 if check_conclusion == 'success':
                     return 0, job['html_url']
                 continue
             log = content.decode('utf-8-sig', errors='replace')
-            findings = FINDING.findall(log)
+            findings = workflow_config.finding_pattern.findall(log)
             if findings:
                 return len(findings), job['html_url']
             if check_conclusion == 'success':

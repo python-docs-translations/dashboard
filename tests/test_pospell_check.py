@@ -172,6 +172,7 @@ class TestPospellCheck(unittest.TestCase):
                                     'name': 'Pospell',
                                     'status': 'completed',
                                     'conclusion': 'success',
+                                    'number': 14,
                                 },
                                 {
                                     'name': 'Construir documentación',
@@ -185,11 +186,59 @@ class TestPospellCheck(unittest.TestCase):
             ).encode(),
             b'pospell --version\n',
         )
-        with patch('pospell_check.github_api', side_effect=responses):
+        with patch('pospell_check.github_api', side_effect=responses) as api:
             self.assertEqual(
                 pospell_check.latest_spellcheck('python/python-docs-es', '3.14'),
                 (0, 'https://github.com/job/11'),
             )
+        self.assertIn('/steps/14/logs', api.call_args_list[2].args[0])
+
+    def test_counts_findings_from_temporary_spanish_pospell_paths(self):
+        responses = (
+            json.dumps(
+                {
+                    'workflow_runs': [
+                        {
+                            'id': 42,
+                            'status': 'completed',
+                            'event': 'push',
+                            'head_repository': {'full_name': 'python/python-docs-es'},
+                        }
+                    ]
+                }
+            ).encode(),
+            json.dumps(
+                {
+                    'jobs': [
+                        {
+                            'id': 11,
+                            'name': 'Test',
+                            'status': 'completed',
+                            'conclusion': 'failure',
+                            'html_url': 'https://github.com/job/11',
+                            'steps': [
+                                {
+                                    'name': 'Pospell',
+                                    'status': 'completed',
+                                    'conclusion': 'failure',
+                                    'number': 14,
+                                }
+                            ],
+                        }
+                    ]
+                }
+            ).encode(),
+            (
+                b'2026-12-14T19:57:16.9397040Z /tmp/tmpibcpunpe:247:empiza\n'
+                b'/tmp/traceback.py:19:ignored\n'
+            ),
+        )
+        with patch('pospell_check.github_api', side_effect=responses) as api:
+            self.assertEqual(
+                pospell_check.latest_spellcheck('python/python-docs-es', '3.14'),
+                (1, 'https://github.com/job/11'),
+            )
+        self.assertIn('/steps/14/logs', api.call_args_list[2].args[0])
 
     def test_expired_logs_for_successful_job_return_zero(self):
         responses = (
