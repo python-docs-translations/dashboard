@@ -90,7 +90,7 @@ class TestBuildDetails(unittest.TestCase):
                     pospell_cell = page.split('<td data-label="pospell">')[1].split(
                         '</td>', 1
                     )[0]
-                    self.assertIn('&mdash;', pospell_cell)
+                    self.assertIn('—', pospell_cell)
                     self.assertNotIn('href="https://github.com/job/1"', page)
                 else:
                     self.assertIn(
