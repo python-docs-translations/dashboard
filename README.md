@@ -5,4 +5,9 @@ This project generates a dashboard presenting the Python documentation translati
 
 There are two entrypoints:
 - `generate.py`: Generates dashboard HTML and JSON files.
-- `generate_build_details.py`: Generates the build details HTML file and log files for each translation project.
+- `generate_build_details.py`: Generates the build details HTML file.
+
+Build details reads pospell output from the latest completed GitHub Actions job
+on the dashboard-selected branch for Polish, Spanish, and Greek translation
+repositories. Each count links to that job’s logs. Set `GH_TOKEN` (or
+`GITHUB_TOKEN`) when running locally if GitHub API rate limits require authentication.
