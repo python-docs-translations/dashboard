@@ -17,8 +17,6 @@ library/heapq.po:357: Extra backtick in role: ':func:`max``' (role-with-extra-ba
 library/concurrent.futures.po:904: Extra backtick in role: ':meth:`Future.running``' (role-with-extra-backtick)
 library/http.server.po:462: Extra backtick in role: ':func:`time.time``' (role-with-extra-backtick)
 library/decimal.po:2831: Extra backtick in role: ':const:`False``' (role-with-extra-backtick)
-library/ctypes.po:956: Extra backtick in role: ':func:`GetLastError``' (role-with-extra-backtick)
-library/ctypes.po:1598: Extra backtick in role: ':func:`CFUNCTYPE``' (role-with-extra-backtick)
 howto/logging.po:1342: Extra backtick in role: ':func:`fileConfig``' (role-with-extra-backtick)
 howto/urllib2.po:181: Extra backtick in role: ':mod:`urllib.parse``' (role-with-extra-backtick)
 howto/urllib2.po:914: Extra backtick in role: ':func:`~urllib.request.getproxies``' (role-with-extra-backtick)
