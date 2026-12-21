@@ -18,10 +18,7 @@ library/zipfile.rst:329: WARNING: inconsistent cross-references in translated me
 library/zlib.rst:279: WARNING: inconsistent cross-references in translated message. original: [':meth:`decompress`', ':meth:`decompress`'], translated: [':meth:`descompress`', ':meth:`descompress`'] [i18n.inconsistent_references]
 library/zoneinfo.rst:282: WARNING: inconsistent cross-references in translated message. original: [':func:`repr`'], translated: [':func:`repr``'] [i18n.inconsistent_references]
 reference/compound_stmts.rst:69: WARNING: inconsistent cross-references in translated message. original: [':keyword:`else`', ':keyword:`if`'], translated: [':keyword:`if`', ':keyword:`if`'] [i18n.inconsistent_references]
-reference/compound_stmts.rst:305: WARNING: inconsistent cross-references in translated message. original: [':mod:`sys`', ':func:`sys.exception`', ':mod:`sys`'], translated: [':mod:`sys`', ':func:`sys.excepcion`', ':mod:`sys`'] [i18n.inconsistent_references]
 reference/compound_stmts.rst:510: WARNING: inconsistent cross-references in translated message. original: [':meth:`~object.__enter__`'], translated: [':meth:`__enter__`'] [i18n.inconsistent_references]
-reference/compound_stmts.rst:2046: WARNING: inconsistent cross-references in translated message. original: [':c:macro:`Py_TPFLAGS_SEQUENCE`'], translated: [':data:`Py_TPFLAGS_SEQUENCE`'] [i18n.inconsistent_references]
-reference/compound_stmts.rst:2065: WARNING: inconsistent cross-references in translated message. original: [':c:macro:`Py_TPFLAGS_MAPPING`'], translated: [':data:`Py_TPFLAGS_MAPPING`'] [i18n.inconsistent_references]
 reference/datamodel.rst:765: WARNING: inconsistent cross-references in translated message. original: [':ref:`function object <user-defined-funcs>`', ':attr:`~method.__self__`', ':attr:`~method.__func__`'], translated: [':ref:`objeto de función <user-defined-funcs>`', ':attr:`~method.__self__`', ':attr:`__func__`'] [i18n.inconsistent_references]
 reference/expressions.rst:2603: WARNING: inconsistent cross-references in translated message. original: [':token:`~python-grammar:expression`', ':token:`~python-grammar:identifier`', ':token:`~python-grammar:expression`'], translated: [':token:`~python-grammar:expression`', ':token:`~python-grammar:identifier`', ':token:`~python-grammar:expresión`'] [i18n.inconsistent_references]
 reference/import.rst:156: WARNING: inconsistent cross-references in translated message. original: [':data:`sys.path`'], translated: [':data:`sys.path``'] [i18n.inconsistent_references]
@@ -251,7 +248,7 @@ Traceback
 
 
 The full traceback has been saved in:
-/tmp/sphinx-err-c3wgrx8j.log
+/tmp/sphinx-err-r3di7ks5.log
 
 To report this error to the developers, please open an issue at <https://github.com/sphinx-doc/sphinx/issues/>. Thanks!
 Please also report this if it was a user error, so that a better error message can be provided next time.
