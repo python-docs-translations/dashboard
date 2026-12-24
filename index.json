@@ -142,9 +142,9 @@
     "repository": "python/python-docs-ja",
     "branch": "3.15",
     "core_completion": 99.56103086944208,
-    "completion": 95.89358382169107,
+    "completion": 95.89363923293112,
     "core_change": 1.0903426791277155,
-    "change": 1.0952585710106177,
+    "change": 1.0953139822506728,
     "built": true,
     "translated_name": "\u65e5\u672c\u8a9e",
     "contribution_link": "https://explore.transifex.com/python-doc/python-newest/"
@@ -232,9 +232,9 @@
     "repository": "python/python-docs-pt-br",
     "branch": "3.15",
     "core_completion": 99.79771007808391,
-    "completion": 55.25220980025356,
+    "completion": 55.25226521149362,
     "core_change": 1.0903426791277298,
-    "change": 0.1185800537267383,
+    "change": 0.11863546496680044,
     "built": true,
     "translated_name": "Portugu\u00eas brasileiro",
     "contribution_link": "https://python.org.br/traducao/"
@@ -294,7 +294,7 @@
     "core_completion": 99.03305417324108,
     "completion": 96.1521326678074,
     "core_change": 0.3256867742849039,
-    "change": 0.479362637752331,
+    "change": 0.4789193478318623,
     "built": true,
     "translated_name": "\u7b80\u4f53\u4e2d\u6587",
     "contribution_link": "https://explore.transifex.com/python-doc/python-newest/"
