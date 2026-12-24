@@ -2,28 +2,28 @@ library/test.rst:2054: WARNING: inconsistent cross-references in translated mess
 library/array.rst:74: WARNING: inconsistent named references in translated message. original: ['`IEEE 754 standard <ieee 754 standard_>`_'], translated: [] [i18n.inconsistent_references]
 whatsnew/3.10.rst:1093: WARNING: inconsistent cross-references in translated message. original: [':class:`~enum.Enum`', ':func:`~object.__repr__`', ':func:`~object.__str__`', ':func:`repr`'], translated: [':func:`~object.__repr__`', ':class:`~enum.Enum`', ':func:`~object.__str__`', ':func:`repr`ی برابر با ``module_name.member_name``'] [i18n.inconsistent_references]
 whatsnew/3.4.rst:1696: WARNING: inconsistent cross-references in translated message. original: [':meth:`~unittest.TestCase.assertLogs`', ':mod:`logging`', ':class:`~logging.LogRecord`'], translated: [':meth:`~unittest.TestCase.assertLogs`', ':mod:`logging`', ':class:`~logging.LogRecord`ها و/یا پیام\u200cهای قالب\u200cبندی\u200cشده\u200cای را که ثبت شده\u200cاند، پرس\u200cوجو کرد. (مشارکت\u200cشده توسط آنتوان پی\u200cترو در :issue:`18937`'] [i18n.inconsistent_references]
-build/NEWS:5948: WARNING: inconsistent cross-references in translated message. original: [':c:macro:`Py_LIMITED_API`', ':c:macro:`Py_GIL_DISABLED`'], translated: [':c:macro:`Py_LIMITED_API`', '`free-threaded build`', ':c:macro:`Py_GIL_DISABLED`'] [i18n.inconsistent_references]
-build/NEWS:16729: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`sys.stdout.shell`'] [i18n.inconsistent_references]
-build/NEWS:36109: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`co_code`', '`co_linetable`', '`co_consts`'] [i18n.inconsistent_references]
-build/NEWS:37046: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`f_lineno`'] [i18n.inconsistent_references]
-build/NEWS:52099: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`register`'] [i18n.inconsistent_references]
-build/NEWS:52641: WARNING: inconsistent cross-references in translated message. original: [], translated: ["`int('')`"] [i18n.inconsistent_references]
-build/NEWS:52712: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`create_font_tab`', '`set_samples`', '`var_changed_font`', '`test_font_set`', '`test_indent_scale`', '`set_samples`'] [i18n.inconsistent_references]
-build/NEWS:54305: WARNING: inconsistent cross-references in translated message. original: [], translated: ["`int('')`"] [i18n.inconsistent_references]
-build/NEWS:54376: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`create_font_tab`', '`set_samples`', '`var_changed_font`', '`test_font_set`', '`test_indent_scale`', '`set_samples`'] [i18n.inconsistent_references]
-build/NEWS:54739: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__int__`'] [i18n.inconsistent_references]
-build/NEWS:54782: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`Py_LIMITED_API`'] [i18n.inconsistent_references]
-build/NEWS:58659: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__int__`'] [i18n.inconsistent_references]
-build/NEWS:61006: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__ne__`', '`__eq__`'] [i18n.inconsistent_references]
-build/NEWS:61016: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`chunk.Chunk.read()`'] [i18n.inconsistent_references]
-build/NEWS:61023: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`SMTP.auth()`', '`SMTP.login()`'] [i18n.inconsistent_references]
-build/NEWS:61026: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`inspect.getsource()`', '`async def`'] [i18n.inconsistent_references]
-build/NEWS:61029: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`ast.get_docstring()`', '`async def`'] [i18n.inconsistent_references]
-build/NEWS:61054: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`types.CoroutineType`', '`inspect.getcoroutinestate`', '`inspect.getcoroutinelocals`', '`sys.set_coroutine_wrapper`', '`async def`', '`inspect.iscoroutine`', '`collections.abc.Coroutine`', '`async def`', '`GET_YIELD_FROM_ITER`', '`types.coroutine`', '`collections.abc.Generator`', '`collections.abc.Awaitable`', '`collections.abc.Coroutine`', '`inspect.isawaitable`'] [i18n.inconsistent_references]
-build/NEWS:61065: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`gi_yieldfrom`', '`cr_await`'] [i18n.inconsistent_references]
-build/NEWS:61073: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`mock_open.read_data`'] [i18n.inconsistent_references]
-build/NEWS:61151: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`startswith`', '`endswith`', '`str`'] [i18n.inconsistent_references]
-build/NEWS:61719: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__sizeof__`'] [i18n.inconsistent_references]
+build/NEWS:5950: WARNING: inconsistent cross-references in translated message. original: [':c:macro:`Py_LIMITED_API`', ':c:macro:`Py_GIL_DISABLED`'], translated: [':c:macro:`Py_LIMITED_API`', '`free-threaded build`', ':c:macro:`Py_GIL_DISABLED`'] [i18n.inconsistent_references]
+build/NEWS:16731: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`sys.stdout.shell`'] [i18n.inconsistent_references]
+build/NEWS:36111: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`co_code`', '`co_linetable`', '`co_consts`'] [i18n.inconsistent_references]
+build/NEWS:37048: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`f_lineno`'] [i18n.inconsistent_references]
+build/NEWS:52101: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`register`'] [i18n.inconsistent_references]
+build/NEWS:52643: WARNING: inconsistent cross-references in translated message. original: [], translated: ["`int('')`"] [i18n.inconsistent_references]
+build/NEWS:52714: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`create_font_tab`', '`set_samples`', '`var_changed_font`', '`test_font_set`', '`test_indent_scale`', '`set_samples`'] [i18n.inconsistent_references]
+build/NEWS:54307: WARNING: inconsistent cross-references in translated message. original: [], translated: ["`int('')`"] [i18n.inconsistent_references]
+build/NEWS:54378: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`create_font_tab`', '`set_samples`', '`var_changed_font`', '`test_font_set`', '`test_indent_scale`', '`set_samples`'] [i18n.inconsistent_references]
+build/NEWS:54741: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__int__`'] [i18n.inconsistent_references]
+build/NEWS:54784: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`Py_LIMITED_API`'] [i18n.inconsistent_references]
+build/NEWS:58661: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__int__`'] [i18n.inconsistent_references]
+build/NEWS:61008: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__ne__`', '`__eq__`'] [i18n.inconsistent_references]
+build/NEWS:61018: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`chunk.Chunk.read()`'] [i18n.inconsistent_references]
+build/NEWS:61025: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`SMTP.auth()`', '`SMTP.login()`'] [i18n.inconsistent_references]
+build/NEWS:61028: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`inspect.getsource()`', '`async def`'] [i18n.inconsistent_references]
+build/NEWS:61031: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`ast.get_docstring()`', '`async def`'] [i18n.inconsistent_references]
+build/NEWS:61056: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`types.CoroutineType`', '`inspect.getcoroutinestate`', '`inspect.getcoroutinelocals`', '`sys.set_coroutine_wrapper`', '`async def`', '`inspect.iscoroutine`', '`collections.abc.Coroutine`', '`async def`', '`GET_YIELD_FROM_ITER`', '`types.coroutine`', '`collections.abc.Generator`', '`collections.abc.Awaitable`', '`collections.abc.Coroutine`', '`inspect.isawaitable`'] [i18n.inconsistent_references]
+build/NEWS:61067: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`gi_yieldfrom`', '`cr_await`'] [i18n.inconsistent_references]
+build/NEWS:61075: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`mock_open.read_data`'] [i18n.inconsistent_references]
+build/NEWS:61153: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`startswith`', '`endswith`', '`str`'] [i18n.inconsistent_references]
+build/NEWS:61721: WARNING: inconsistent cross-references in translated message. original: [], translated: ['`__sizeof__`'] [i18n.inconsistent_references]
 
 
 Versions
@@ -121,7 +121,7 @@ Traceback
 
 
 The full traceback has been saved in:
-/tmp/sphinx-err-3pslw8r_.log
+/tmp/sphinx-err-dmtftfgn.log
 
 To report this error to the developers, please open an issue at <https://github.com/sphinx-doc/sphinx/issues/>. Thanks!
 Please also report this if it was a user error, so that a better error message can be provided next time.
