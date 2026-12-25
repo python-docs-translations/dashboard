@@ -144,7 +144,7 @@
     "core_completion": 99.56103086944208,
     "completion": 95.88463023840698,
     "core_change": 1.0903426791277155,
-    "change": 1.095263609621398,
+    "change": 1.0948203400874803,
     "built": true,
     "translated_name": "\u65e5\u672c\u8a9e",
     "contribution_link": "https://explore.transifex.com/python-doc/python-newest/"
@@ -234,7 +234,7 @@
     "core_completion": 99.79771007808391,
     "completion": 55.249724203236866,
     "core_change": 1.0903426791277298,
-    "change": 0.11863000901499277,
+    "change": 0.10799154020094903,
     "built": true,
     "translated_name": "Portugu\u00eas brasileiro",
     "contribution_link": "https://python.org.br/traducao/"
@@ -294,7 +294,7 @@
     "core_completion": 99.03305417324108,
     "completion": 96.14311178537332,
     "core_change": 0.3256867742849039,
-    "change": 0.4721374623151604,
+    "change": 0.47030897548773964,
     "built": true,
     "translated_name": "\u7b80\u4f53\u4e2d\u6587",
     "contribution_link": "https://explore.transifex.com/python-doc/python-newest/"
