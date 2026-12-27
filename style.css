@@ -91,16 +91,9 @@ body {
   color: var(--navbar-title-color);
 }
 
-.nav-link.external-link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.375em;
-}
-
-.nav-link .external-link-icon {
-  width: 0.75em;
-  height: 0.75em;
-  flex-shrink: 0;
+.nav-link svg {
+  vertical-align: middle;
+  margin-top: -4.5px;
 }
 
 .theme-toggle-btn {
