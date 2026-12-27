@@ -114,7 +114,7 @@
     "core_completion": 61.15628919367237,
     "completion": 5.375840684969531,
     "core_change": 15.374034065622851,
-    "change": 2.5058077141069974,
+    "change": 1.6048848512986957,
     "built": true,
     "translated_name": "Indonesia",
     "contribution_link": "https://github.com/python/python-docs-id/blob/3.14/README.md#berkontribusi-untuk-menerjemahkan"
@@ -232,9 +232,9 @@
     "repository": "python/python-docs-pt-br",
     "branch": "3.15",
     "core_completion": 99.79771007808391,
-    "completion": 55.24738673641649,
+    "completion": 55.24915966130486,
     "core_change": 1.0903426791277298,
-    "change": 0.11740086995208543,
+    "change": 0.10255262401193477,
     "built": true,
     "translated_name": "Portugu\u00eas brasileiro",
     "contribution_link": "https://python.org.br/traducao/"
