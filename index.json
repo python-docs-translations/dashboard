@@ -114,7 +114,7 @@
     "core_completion": 61.15628919367237,
     "completion": 5.375840684969531,
     "core_change": 15.374034065622851,
-    "change": 1.6048848512986957,
+    "change": 1.5518079124529693,
     "built": true,
     "translated_name": "Indonesia",
     "contribution_link": "https://github.com/python/python-docs-id/blob/3.14/README.md#berkontribusi-untuk-menerjemahkan"
@@ -157,9 +157,9 @@
     "repository": "python/python-docs-ko",
     "branch": "3.15",
     "core_completion": 28.106084243369736,
-    "completion": 41.81480103716202,
+    "completion": 41.85133642001962,
     "core_change": 0.3619344773790978,
-    "change": 0.13479342008825768,
+    "change": 0.17132880294585817,
     "built": true,
     "translated_name": "\ud55c\uad6d\uc5b4",
     "contribution_link": "https://www.flowdas.com/pages/python-docs-ko.html"
