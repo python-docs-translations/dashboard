@@ -144,7 +144,7 @@
     "core_completion": 99.56103086944208,
     "completion": 95.58071174900952,
     "core_change": 1.0903426791277155,
-    "change": 1.0852227680455968,
+    "change": 1.0794135204980648,
     "built": true,
     "translated_name": "\u65e5\u672c\u8a9e",
     "contribution_link": "https://explore.transifex.com/python-doc/python-newest/"
@@ -232,9 +232,9 @@
     "repository": "python/python-docs-pt-br",
     "branch": "3.15",
     "core_completion": 99.79771007808391,
-    "completion": 55.10973115355612,
+    "completion": 55.11432322542702,
     "core_change": 1.0903426791277298,
-    "change": 0.1023534091707532,
+    "change": 0.10091492882565234,
     "built": true,
     "translated_name": "Portugu\u00eas brasileiro",
     "contribution_link": "https://python.org.br/traducao/"
